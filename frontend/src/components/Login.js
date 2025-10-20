@@ -89,8 +89,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import logo from "../assets/logo.png"; // Limkokwing logo
+import { useNavigate } from "react-router-dom";
+
 
 function Login() {
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({ email: "", password: "", role: "student" });
   const [message, setMessage] = useState("");
 
@@ -109,12 +113,27 @@ function Login() {
       const data = await res.json();
       setMessage(data.message || "");
 
-      if (data.user) {
-        if (data.user.role === "student") window.location.href = "/student-dashboard";
-        if (data.user.role === "lecturer") window.location.href = "/lecturer-dashboard";
-        if (data.user.role === "prl") window.location.href = "/prl-dashboard";
-        if (data.user.role === "pl") window.location.href = "/pl-dashboard";
-      }
+    if (data.user) {
+  const { id, role } = data.user;
+
+  if (role === "student") {
+    localStorage.setItem("studentId", id);
+    navigate("/student-dashboard");
+  }
+  if (role === "lecturer") {
+    localStorage.setItem("lecturerId", id);
+    navigate("/lecturer-dashboard");
+  }
+  if (role === "prl") {
+    localStorage.setItem("prlId", id);
+    navigate("/prl-dashboard");
+  }
+  if (role === "pl") {
+    localStorage.setItem("plId", id);
+    navigate("/pl-dashboard");
+  }
+}
+
     } catch (err) {
       console.error(err);
       setMessage("Server error");

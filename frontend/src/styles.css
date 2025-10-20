@@ -17,3 +17,8 @@ h2, h4 {
 .btn {
   min-width: 120px;
 }
+.sidebar {
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+}
